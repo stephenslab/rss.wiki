@@ -32,7 +32,6 @@ rm progress.zip license.txt
 ```
 Files downloaded from Step 2-4 must be placed under `rss/src`.
 ```
-total 608
 -rw-rw-r-- 1 xiangzhu xiangzhu   5261 2015-11-11 08:46 calc_posterior_bvsr.m
 -rw-rw-r-- 1 xiangzhu xiangzhu    972 2015-11-11 08:46 compute_pve.m
 -rw-rw-r-- 1 xiangzhu xiangzhu  86772 2015-11-11 12:01 lapack.c

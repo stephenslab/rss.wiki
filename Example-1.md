@@ -1,4 +1,4 @@
-### Example 1: Fitting RSS model via MCMC
+### Example 1: Fit the RSS model via MCMC
 
 #### Overview
 This example illustrates how to fit an RSS model using MCMC simulation. Three types of prior distributions are considered: BVSR, BSLMM and ASH. The output of MCMC is further used to estimate SNP heritability.
@@ -8,6 +8,7 @@ The summary-level data are computed from a simulated GWAS dataset. The GWAS data
 
 The population LD matrix is estimated from a reference panel (WTCCC 1958 British Birth Cohort), using the shrinkage estimator in [Wen and Stephens](http://stephenslab.uchicago.edu/assets/papers/Wen2010.pdf) (2010).
 
+To reproduce results of Example 1, please use [`example1.m`](https://github.com/stephenslab/rss/blob/master/examples/example1.m). 
 
 #### Step-by-step illustration
 

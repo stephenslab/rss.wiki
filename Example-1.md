@@ -62,4 +62,13 @@ Recall that the SNP heritability estimator (Equation 3.8 in our paper) involves 
 
 **Step 5**. Summarize the results.
 
-The data is simulated with the true SNP heritability (PVE) being **0.2**. The following table summarizes the posterior estimates (with 95% credible interval) and the total computational time (MCMC iterations plus PVE calculations) for the three models.
+The data is simulated with the true SNP heritability (PVE) being **0.2**. The following table summarizes the posterior estimates (with 95% credible interval) and the total computational time (including MCMC iterations and PVE calculations) for the three models.
+
+| Model     | PVE estimation       | Total time |
+|-----------|----------------------|------------|
+| RSS-BVSR  | 0.200 [0.125, 0.290] | 1.38 hours |
+| RSS-BSLMM | 0.216 [0.136, 0.306] | 2.52 hours |
+| RSS-ASH   | 0.197 [0.114, 0.286] | 6.69 hours |
+
+The following histograms depict the posterior distributions of estimated SNP heritability under the three models.
+![example1_pve](https://www.dropbox.com/s/vahcerr8cogs34u/rss_example1_pve.png?dl=0)

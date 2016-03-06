@@ -1,5 +1,6 @@
 - [**Home**](https://github.com/stephenslab/rss/wiki)
 - [**Installation**](https://github.com/stephenslab/rss/wiki/Installation)
   - [**RSS via MCMC**](https://github.com/stephenslab/rss/wiki/RSS-via-MCMC)
+  - [**RSS via VB**](https://github.com/stephenslab/rss/wiki/RSS-via-VB)
 - [**Examples**](https://github.com/stephenslab/rss/wiki/Examples)
 - [**FAQ**](https://github.com/stephenslab/rss/wiki/FAQ)

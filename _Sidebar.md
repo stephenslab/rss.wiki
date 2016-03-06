@@ -1,4 +1,5 @@
 - [**Home**](https://github.com/stephenslab/rss/wiki)
 - [**Installation**](https://github.com/stephenslab/rss/wiki/Installation)
+  - [**RSS via MCMC**](https://github.com/stephenslab/rss/wiki/Fit-the-RSS-models-via-MCMC)
 - [**Examples**](https://github.com/stephenslab/rss/wiki/Examples)
 - [**FAQ**](https://github.com/stephenslab/rss/wiki/FAQ)

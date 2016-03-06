@@ -3,4 +3,5 @@
   - [**RSS via MCMC**](https://github.com/stephenslab/rss/wiki/RSS-via-MCMC)
   - [**RSS via VB**](https://github.com/stephenslab/rss/wiki/RSS-via-VB)
 - [**Examples**](https://github.com/stephenslab/rss/wiki/Examples)
+  - [**Example 1: MCMC & Heritability Estimation**](https://github.com/stephenslab/rss/wiki/Example-1)
 - [**FAQ**](https://github.com/stephenslab/rss/wiki/FAQ)

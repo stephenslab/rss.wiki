@@ -2,6 +2,7 @@
 - [**Installation**](https://github.com/stephenslab/rss/wiki/Installation)
   - [**RSS via MCMC**](https://github.com/stephenslab/rss/wiki/RSS-via-MCMC)
   - [**RSS via VB**](https://github.com/stephenslab/rss/wiki/RSS-via-VB)
+- [**Functionalities**](https://github.com/stephenslab/rss/wiki/Functionalities)
 - [**Examples**](https://github.com/stephenslab/rss/wiki/Examples)
   - [**Example 1: MCMC & Heritability Estimation**](https://github.com/stephenslab/rss/wiki/Example-1)
 - [**FAQ**](https://github.com/stephenslab/rss/wiki/FAQ)

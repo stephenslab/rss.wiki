@@ -1,10 +1,12 @@
 ### Model Fitting based on Markov chain Monte Carlo
 
-- [`rss_bvsr.m`](https://github.com/stephenslab/rss/blob/master/src/rss_bvsr.m) <br> fit the Bayesian model that consists of the RSS likelihood and the BVSR prior ([Guan and Stephens, 2011](https://projecteuclid.org/euclid.aoas/1318514285))
-- [`rss_bslmm.m`](https://github.com/stephenslab/rss/blob/master/src/rss_bslmm.m) <br> fit the Bayesian model that consists of the RSS likelihood and the BSLMM prior ([Zhou, Carbonetto and Stephens, 2013](http://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1003264))
-- [`rss_ash.m`](https://github.com/stephenslab/rss/blob/master/src/rss_ash.m) <br> fit the Bayesian model that consists of the RSS likelihood and the ASH prior ([Stephens, 2016](http://biorxiv.org/content/early/2016/01/29/038216))
+- [`rss_bvsr.m`](https://github.com/stephenslab/rss/blob/master/src/rss_bvsr.m) <br> Fit the Bayesian model that consists of the RSS likelihood and the "Bayesian variable selection regression" (BVSR; [Guan and Stephens, 2011](https://projecteuclid.org/euclid.aoas/1318514285)) prior.
+- [`rss_bslmm.m`](https://github.com/stephenslab/rss/blob/master/src/rss_bslmm.m) <br> Fit the Bayesian model that consists of the RSS likelihood and the "Bayesian sparse linear mixed model" (BSLMM; [Zhou, Carbonetto and Stephens, 2013](http://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1003264)) prior.
+- [`rss_ash.m`](https://github.com/stephenslab/rss/blob/master/src/rss_ash.m) <br> Fit the Bayesian model that consists of the RSS likelihood and the "Adaptive shrinkage" (ASH; [Stephens, 2016](http://biorxiv.org/content/early/2016/01/29/038216)) prior.
 
 ### Model Fitting based on Variational Bayes
+
+- [`rss_varbvsr.m`](https://github.com/stephenslab/rss/blob/master/src_vb/rss_varbvsr.m) <br> Fit the Bayesian model that consists of the RSS likelihood and the BVSR prior. This can be viewed as an extension of [Carbonetto and Stephens (2012)](https://projecteuclid.org/euclid.ba/1339616726) for the analysis of summary-level data.
 
 ### Miscellaneous 
 

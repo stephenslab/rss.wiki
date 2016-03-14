@@ -12,7 +12,7 @@ To reproduce results of Example 1, please use [`example1.m`](https://github.com/
 
 #### Step-by-step illustration
 
-**Step 1**. Download the simulated summary-level data [`example1.mat`](https://uchicago.box.com/example1).
+**Step 1**. Download the simulated summary-level data [`example1.mat`](https://uchicago.box.com/example1). Please contact us if you have trouble accessing this file.
 
 The `example1.mat` contains the following data.
 - `betahat`: 12758 by 1 vector, the single-SNP effect size estimate for each SNP

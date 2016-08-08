@@ -4,7 +4,7 @@
 This example illustrates how to fit an RSS model using MCMC simulation. Three types of prior distributions are considered: BVSR, BSLMM and ASH. The output of MCMC is further used to estimate SNP heritability.
 
 #### Details 
-The summary-level data are computed from a simulated GWAS dataset. The GWAS data are simulated under the Scenario 2.1 in our paper. Specifically, 100 "causal" SNPs are randomly drawn from 12758 SNPs on chromosome 16 (WTCCC UK Blood Service Control Group), with effect sizes coming from N(0,1). The true PVE (SNP heritability) is 0.2.
+The summary-level data are computed from a simulated GWAS dataset. The GWAS data are simulated under the Scenario 2.1 in the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457). Specifically, 100 "causal" SNPs are randomly drawn from 12758 SNPs on chromosome 16 (WTCCC UK Blood Service Control Group), with effect sizes coming from N(0,1). The true PVE (SNP heritability) is 0.2.
 
 The population LD matrix is estimated from a reference panel (WTCCC 1958 British Birth Cohort), using the shrinkage estimator in [Wen and Stephens](http://stephenslab.uchicago.edu/assets/papers/Wen2010.pdf) (2010).
 

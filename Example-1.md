@@ -8,7 +8,9 @@ The summary-level data are computed from a simulated GWAS dataset. The GWAS data
 
 The population LD matrix is estimated from a reference panel (WTCCC 1958 British Birth Cohort), using the shrinkage estimator in [Wen and Stephens](http://stephenslab.uchicago.edu/assets/papers/Wen2010.pdf) (2010).
 
-To reproduce results of Example 1, please use [`example1.m`](https://github.com/stephenslab/rss/blob/master/examples/example1.m). 
+**To reproduce results of Example 1, please use [`example1.m`](https://github.com/stephenslab/rss/blob/master/examples/example1.m).** 
+
+Before running [`example1.m`](https://github.com/stephenslab/rss/blob/master/examples/example1.m), please make sure the [MCMC subroutines](https://github.com/stephenslab/rss/tree/master/src) of RSS are installed. See [here](https://github.com/stephenslab/rss/wiki/RSS-via-MCMC) for instructions.
 
 #### Step-by-step illustration
 
@@ -32,7 +34,7 @@ Using the summary data, we can compute the squared sample correlation between th
 >> disp(prctile(log10(chatsqr), 0:25:100));
   -11.6029   -4.1154   -3.4721   -2.9962   -1.5982
 ```
-Since our data is simulated from genotypes on a single chromosome, the simulated effect sizes per SNP are larger than would be expected in a typical GWAS (Table 1 in our paper).
+Since our data is simulated from genotypes on a single chromosome, the simulated effect sizes per SNP are larger than would be expected in a typical GWAS (Table 1 in the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457)).
 
 **Step 3**. Fit the RSS-BVSR, RSS-BSLMM and RSS-ASH model via MCMC.
 
@@ -63,7 +65,7 @@ for i = 1:M
   pvesam(i) = compute_pve(bsam(i,:), betahat, se, Nsnp, bwd, BR, 1);
 end
 ```
-Recall that the SNP heritability estimator (Equation 3.8 in our paper) involves vector-matrix-vector product. To speed the calculation, we exploit the banded structure of `R` and use the banded version of vector-matrix-vector product implemented in `lapack`. Hence, the banded storage `BR`, instead of the original form `R`, is used to calculate the SNP heritability.
+Recall that the SNP heritability estimator (Equation 3.8 in the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457)) involves vector-matrix-vector product. To speed the calculation, we exploit the banded structure of `R` and use the banded version of vector-matrix-vector product implemented in `lapack`. Hence, the banded storage `BR`, instead of the original form `R`, is used to calculate the SNP heritability.
 
 **Step 5**. Summarize the results.
 
@@ -77,3 +79,35 @@ The data is simulated with the true SNP heritability (PVE) being **0.2**. The fo
 
 The following histograms depict the posterior distributions of estimated SNP heritability under the three models.
 ![example1_pve](https://github.com/xiangzhu/pubfig/blob/master/wiki/rss_example1_pve.png)
+
+#### More simulations
+
+The simulations in the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457) are essentially "replications" of the example above. To facilitate reproducible research, we make the simulated datasets for Scenario 2.1 and 2.2 publicly available ([link](https://uchicago.box.com/example1)).
+
+Each simulated dataset contains three files: `genotype.txt`, `phenotype.txt` and `simulated_data.mat`. The files `genotype.txt` and `phenotype.txt` are the genotype and phenotype files for [`GEMMA`](https://github.com/xiangzhou/GEMMA). The file `simulated_data.mat` contains three cells.
+```matlab
+true_para = {pve, beta, gamma, sigma};
+individual_data = {y, X};
+summary_data = {betahat, se, Nsnp};
+```
+Only the `summary_data` cell is used as the input for RSS methods.
+
+The RSS methods also require an estimated LD matrix. This matrix `R` is provided in the file `genotype.mat`.
+
+After applying RSS methods to these simulated data, we obtain the following results.   
+
+**Scenario 2.1 (sparse), True PVE = 0.2**
+
+<img src="https://github.com/xiangzhu/pubfig/blob/master/wiki/pve2sparse_1.png" width="600">
+
+**Scenario 2.1 (sparse), True PVE = 0.6**
+
+<img src="https://github.com/xiangzhu/pubfig/blob/master/wiki/pve2sparse_2.png" width="600">
+
+**Scenario 2.2 (polygenic), True PVE = 0.2**
+
+<img src="https://github.com/xiangzhu/pubfig/blob/master/wiki/pve2polygenic_1.png" width="600">
+
+**Scenario 2.2 (polygenic), True PVE = 0.6** 
+
+<img src="https://github.com/xiangzhu/pubfig/blob/master/wiki/pve2polygenic_2.png" width="600">

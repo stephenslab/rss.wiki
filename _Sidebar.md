@@ -5,4 +5,5 @@
 - [**Functionalities**](https://github.com/stephenslab/rss/wiki/Functionalities)
 - [**Examples**](https://github.com/stephenslab/rss/wiki/Examples)
   - [**Example 1: MCMC & Heritability Estimation**](https://github.com/stephenslab/rss/wiki/Example-1)
+  - [**Example 2: Choice of LD Matrix**](https://github.com/stephenslab/rss/wiki/Example-2)
 - [**FAQ**](https://github.com/stephenslab/rss/wiki/FAQ)

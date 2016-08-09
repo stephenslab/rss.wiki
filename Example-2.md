@@ -13,7 +13,7 @@ Three types of LD estimates are considered:
 
 **To reproduce results of Example 2, please use [`example2.m`](https://github.com/stephenslab/rss/blob/master/examples/example2.m).** 
 
-Before running [`example1.m`](https://github.com/stephenslab/rss/blob/master/examples/example1.m), please make sure the [MCMC subroutines](https://github.com/stephenslab/rss/tree/master/src) of RSS are installed. See [here](https://github.com/stephenslab/rss/wiki/RSS-via-MCMC) for instructions.
+Before running [`example2.m`](https://github.com/stephenslab/rss/blob/master/examples/example2.m), please make sure the [MCMC subroutines](https://github.com/stephenslab/rss/tree/master/src) of RSS are installed. See [here](https://github.com/stephenslab/rss/wiki/RSS-via-MCMC) for instructions.
 
 #### Step-by-step illustration
 

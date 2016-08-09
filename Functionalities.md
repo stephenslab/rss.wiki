@@ -12,5 +12,7 @@ The details of the model fitting algorithms are available [here](http://www.stat
 
 ### Miscellaneous 
 
-- [**`compute_pve.m`**](https://github.com/stephenslab/rss/blob/master/src/compute_pve.m) <br> compute the estimated [PVE](https://github.com/stephenslab/rss) (SNP heritability) based on GWAS summary data
+- [**`compute_pve.m`**](https://github.com/stephenslab/rss/blob/master/src/compute_pve.m) <br> compute the estimated PVE (or SNP heritability, defined in [Guan and Stephens (2011)](https://projecteuclid.org/euclid.aoas/1318514285)) based on GWAS summary data.
+
+- [**`band_storage.m`**](https://github.com/stephenslab/rss/blob/master/misc/band_storage.m) <br> convert a symmetric, banded matrix to a compact matrix in such a way that only the main diagonal and the nonzero superdiagonals are stored.
 

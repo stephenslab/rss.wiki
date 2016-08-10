@@ -80,7 +80,7 @@ The data is simulated with the true SNP heritability (PVE) being **0.2**. The fo
 The following histograms depict the posterior distributions of estimated SNP heritability under the three models.
 ![example1_pve](https://github.com/xiangzhu/pubfig/blob/master/wiki/rss_example1_pve.png)
 
-#### More simulations
+### More simulations
 
 The simulations in Section 4.2 of the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457) are essentially "replications" of the example above. To facilitate reproducible research, we make the simulated datasets for Scenario 2.1 and 2.2 publicly available ([link](https://uchicago.box.com/example1)).
 

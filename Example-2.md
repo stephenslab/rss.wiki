@@ -43,7 +43,7 @@ The `genotype2.mat` contains three types of LD estimates.
 
 ### More simulations
 
-The simulations in Section 4.1 of the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457) are essentially "replications" of the example above. To facilitate reproducible research, we make the simulated datasets in Section 4.1 publicly available ([link](https://uchicago.box.com/v/example2)).
+The simulations in Section 4.1 of the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457) are essentially "replications" of the example above. To facilitate reproducible research, we make the simulated datasets in Section 4.1 publicly available ([`rss_example2_data_*.tar.gz`](https://uchicago.box.com/v/example2)).
 
 Each simulated dataset contains three files: `genotype.txt`, `phenotype.txt` and `simulated_data.mat`. The files `genotype.txt` and `phenotype.txt` are the genotype and phenotype files for [`GEMMA`](https://github.com/xiangzhou/GEMMA). The file `simulated_data.mat` contains three cells.
 ```matlab

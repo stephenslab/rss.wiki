@@ -28,7 +28,7 @@ Note that only `betahat`, `se`, `Nsnp` and `R` are needed for model fitting. The
 
 **Step 2**. Check the "small effects" model assumption.
 
-Using the summary data, we can compute the squared sample correlation between the phenotype and each SNP. We check the "small effects" assumption by looking at these marginal squared correlation values.
+Using the summary data, we can compute the squared sample correlation between the phenotype and each SNP. We check the "small effects" assumption by looking at these marginal squared correlation values. (NB: The function [`prctile`](http://www.mathworks.com/help/stats/prctile.html) requires the [Statistics and Machine Learning Toolbox](http://www.mathworks.com/help/stats/index.html). Please skip this step if the required toolbox is not available.)
 ```matlab            
 >> chatsqr = (betahat(:).^2) ./ (Nsnp(:).*(se(:).^2) + betahat(:).^2);
 >> disp(prctile(log10(chatsqr), 0:25:100));

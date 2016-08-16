@@ -82,7 +82,7 @@ The following histograms depict the posterior distributions of estimated SNP her
 
 ### More simulations
 
-The simulations in Section 4.2 of the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457) are essentially "replications" of the example above. To facilitate reproducible research, we make the simulated datasets for Scenario 2.1 and 2.2 publicly available ([link](https://uchicago.box.com/example1)).
+The simulations in Section 4.2 of the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457) are essentially "replications" of the example above. To facilitate reproducible research, we make the simulated datasets for Scenario 2.1 and 2.2 publicly available ([`rss_example1_simulations.tar.gz`](https://uchicago.box.com/example1)).
 
 Each simulated dataset contains three files: `genotype.txt`, `phenotype.txt` and `simulated_data.mat`. The files `genotype.txt` and `phenotype.txt` are the genotype and phenotype files for [`GEMMA`](https://github.com/xiangzhou/GEMMA). The file `simulated_data.mat` contains three cells.
 ```matlab

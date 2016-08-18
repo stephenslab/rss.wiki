@@ -1,7 +1,5 @@
 This page describes how to install the [`MATLAB` scripts](https://github.com/stephenslab/rss/tree/master/src) that implement the MCMC algorithms to fit the RSS models.
 
-The [`MATLAB` scripts](https://github.com/stephenslab/rss/tree/master/src) have been extensively tested in version 8.2.0.701 (R2013b) of MATLAB for 64-bit Linux. 
-
 Step 1. Download the [repository](https://github.com/stephenslab/rss).
 ```
 wget https://github.com/stephenslab/rss/archive/master.zip

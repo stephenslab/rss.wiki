@@ -6,5 +6,5 @@
 - [**Examples**](https://github.com/stephenslab/rss/wiki/Examples)
   - [**Example 1: MCMC & Heritability Estimation**](https://github.com/stephenslab/rss/wiki/Example-1)
   - [**Example 2: Choice of LD**](https://github.com/stephenslab/rss/wiki/Example-2)
-  - [**Example 2: Choice of SE**](https://github.com/stephenslab/rss/wiki/Example-3)
+  - [**Example 3: Choice of SE**](https://github.com/stephenslab/rss/wiki/Example-3)
 - [**FAQ**](https://github.com/stephenslab/rss/wiki/FAQ)

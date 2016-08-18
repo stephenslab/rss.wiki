@@ -19,7 +19,7 @@ We use the same dataset in [Example 1](https://github.com/stephenslab/rss/wiki/E
 
 **To reproduce results of Example 3, please use [`example3.m`](https://github.com/stephenslab/rss/blob/master/examples/example3.m).**
 
-Before running [`example3.m`](https://github.com/stephenslab/rss/blob/master/examples/example3.m), please make sure the [MCMC subroutines of RSS]() are installed. See instructions [here]().
+Before running [`example3.m`](https://github.com/stephenslab/rss/blob/master/examples/example3.m), please make sure the [MCMC subroutines of RSS](https://github.com/stephenslab/rss/tree/master/src) are installed. See instructions [here](https://github.com/stephenslab/rss/wiki/RSS-via-MCMC).
 
 #### Step-by-step illustration
 

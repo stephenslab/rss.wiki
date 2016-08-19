@@ -3,7 +3,7 @@
 #### Overview
 This example illustrates the impact of two definitions of `se` on the RSS results.
 
-Here we consider two definitions below. The "simple" version is the standard error of the single-SNP effect estimate, which is often directly provided in the GWAS summary statistics database. The "rigorous" version is used in theoretical derivation (see Section 2.4 or RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457)), and it requires some basic calculations based on the available summary statistics.
+Here we consider two definitions below. The "simple" version is the standard error of the single-SNP effect estimate, which is often directly provided in the GWAS summary statistics database. The "rigorous" version is used in theoretical derivation (see Section 2.4 of RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457)), and it requires some basic calculations based on the available summary statistics.
 
 ![](https://github.com/xiangzhu/pubfig/blob/master/wiki/twose.png)
 
@@ -36,6 +36,7 @@ Before running MCMC, we first look at the difference between these two versions 
 >> disp(prctile(log10(abs_diff), 0:25:100)); % require stat toolbox
   -12.0442   -4.6448   -3.9987   -3.4803   -1.3246
 ```
+To make this example as "hard" as possible for `rss`, we do not round `se_1` and `se_2` to 2 significant digits.
 
 **Step 2**. Fit RSS-BVSR using these two versions of `se`.
 ```matlab
@@ -55,7 +56,7 @@ The PVE estimate (with 95% credible interval) is 0.1932, [0.1166, 0.2869] when u
 
 The simulations in Section 2.3 of the RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457) (results shown in Supplement) are essentially "replications" of the example above. To facilitate reproducible research, we make the simulated datasets publicly available ([Scenario 2.1 datasets in `rss_example1_simulations.tar.gz`](https://uchicago.box.com/example1)).
 
-After applying RSS methods to these simulated data, we obtain the following results. Here `sigma_hat` corresponds to `se_1`, and `s_hat` corresponds to `se_2`.
+After applying RSS methods to these simulated data, we obtain the following results. In the figures below, `sigma_hat` corresponds to `se_1`, and `s_hat` corresponds to `se_2`.
 
 #### PVE estimation
 ![](https://github.com/xiangzhu/pubfig/blob/master/wiki/twose_pve.png)

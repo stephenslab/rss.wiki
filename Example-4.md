@@ -124,5 +124,34 @@ Now we perform the VB analysis of summary data via `rss-varbvsr`.
 
 Hence, it suffices to compare the estimated `[alpha, mu, s]`, and the estimated Bayes factors based on the VB output. Here is the result when I only run `example4.m` with one replication.
 ```matlab
-xxx
+>> run example4.m                           
+What is the number of replications? 1
+What is the genome-wide log-odds? -4
+What is the log-fold enrichment? 2
+What is the pve (between 0 and 1)? 0.3
 ```
+The log10 maximum absolute differences of `[alpha, mu, s]` between `varbvs` and `rss-varbvsr`, under the null model.
+```matlab
+>> disp(log10([alpha_n_diff mu_n_diff s_n_diff]))
+   -4.7084   -4.5409   -7.6421
+``` 
+The log10 maximum absolute differences of `[alpha, mu, s]` between `varbvs` and `rss-varbvsr`, under the enrichment model.
+```matlab
+>> disp(log10([alpha_e_diff mu_e_diff s_e_diff]))
+   -3.9865   -4.0157   -7.6421
+```
+
+The log10 Bayes factors estimated from `varbvs` and `rss-varbvsr` are 4.0193 and 4.0193 respectively, and the log10 relative difference between them is -6.8345.
+
+### More simulations
+
+To see how `example4.m` behave on average, we need run more replication. Below are the results from 100 replications.
+```matlab
+>> run example4.m                           
+What is the number of replications? 100
+What is the genome-wide log-odds? -4
+What is the log-fold enrichment? 2
+What is the pve (between 0 and 1)? 0.3
+``` 
+
+![](https://github.com/xiangzhu/pubfig/blob/master/wiki/rss_example4_rep100.png) 

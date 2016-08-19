@@ -118,6 +118,11 @@ Now we perform the VB analysis of summary data via `rss-varbvsr`.
 
   bf_r = exp(logw_er-logw_nr);
 ```
-**Step 8**. Compare VB output from `varbvs` and `rss-varbvsr`. Both `varbvs` and `rss-varbvsr` output an estimated posterior distribution of `beta` (the multiple regression coefficients, or, the multiple-SNP effects). Specifically, the estimated distributions have the same analytical form (see also Equations 6-7 in [Carbonetto and Stephens (2012)](https://projecteuclid.org/euclid.ba/1339616726)).
+**Step 8**. Compare VB output from `varbvs` and `rss-varbvsr`. Both `varbvs` and `rss-varbvsr` output an estimated posterior distribution of `beta` (the multiple regression coefficients, or, the multiple-SNP effects). Specifically, the estimated distributions have the same analytical form (Equations 6-7 in [Carbonetto and Stephens (2012)](https://projecteuclid.org/euclid.ba/1339616726)).
 
-Hence, it suffices to compare the estimated `[alpha, mu, s]`, and the estimated Bayes factors based on the VB output.
+![](https://github.com/xiangzhu/pubfig/blob/master/wiki/varbvs_output.png)
+
+Hence, it suffices to compare the estimated `[alpha, mu, s]`, and the estimated Bayes factors based on the VB output. Here is the result when I only run `example4.m` with one replication.
+```matlab
+xxx
+```

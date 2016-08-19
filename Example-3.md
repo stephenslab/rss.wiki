@@ -47,7 +47,9 @@ Before running MCMC, we first look at the difference between these two versions 
 
 We can look at the posterior means of `beta`, and the posterior distributions of `h`, `log(pi)` and PVE based on `se_1` (blue) and `se_2` (orange).
 
-The PVE estimate (with 95% credible interval) is 0.200 ([0.125, 0.290]) when using `se_1`, and it is 0.174 ([0.109, 0.256]) when using `se_2`.
+![](https://github.com/xiangzhu/pubfig/blob/master/wiki/rss_example3_posterior.png)
+
+The PVE estimate (with 95% credible interval) is 0.1932, [0.1166, 0.2869] when using `se_1`, and it is 0.1896, [0.1162, 0.2765] when using `se_2`.
 
 ### More simulations
 

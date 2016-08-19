@@ -35,7 +35,7 @@ paths = find(H(:,end)); % signal transduction (Biosystem, Reactome)
 snps  = find(sum(A(:,paths),2)); % index of variants inside the pathway
 ```
 
-**Step 4**. Simulate the enriched dataset. In addition to `genotype.mat` and `AH_chr16.mat`, four more input data are required. You can provide them through keyboard.
+**Step 4**. Simulate the enriched dataset. In addition to `genotype.mat` and `AH_chr16.mat`, four more input data are required in order to run `example4.m`. You can provide them through keyboard.
 
 ```matlab
 % set the number of replications
@@ -54,5 +54,70 @@ theta   = input(prompt2);
 prompt3 = 'What is the pve (between 0 and 1)? ';
 pve = input(prompt3);
 ``` 
-**Step 5**. Run `varbvs` on the individual-level genotypes and phenotypes.
 
+With this in place, the data generation step is as follows.
+```matlab
+for i = 1:Nrep
+  myseed = 617 + i;
+
+  % generate data under enrichment hypothesis
+  [true_para,individual_data,summary_data] = enrich_datamaker(C,thetatype,pve,myseed,snps);
+  
+  ... ...
+
+end
+```
+
+**Step 5**. Ensure that `varbvs` and `rss-varbvsr` run in an almost identical environment. We fix all the hyper-parameters as their true values, and give the same parameter initialization.
+```matlab
+  % fix all hyper-parameters as their true values
+  sigma   = true_para{4}^2;       % the true residual variance
+  sa      = 1/sigma;              % sa*sigma being the true prior variance of causal effects
+  sigb    = 1;                    % the true prior SD of causal effects 
+  theta0  = thetatype(1);         % the true genome-wide log-odds (base 10)
+  theta   = thetatype(2);         % the true log-fold enrichment (base 10)
+
+  % initialize the variational parameters
+  rng(myseed, 'twister');
+  alpha0 = rand(p,1);
+  alpha0 = alpha0 ./ sum(alpha0);
+
+  rng(myseed+1, 'twister');
+  mu0 = randn(p,1);
+```
+
+**Step 6**. Run `varbvs` on the individual-level genotypes and phenotypes. The VB analysis involves two steps: first fit the model assuming no enrichment; second fit the model using the enrichment information. We then calculate a Bayes factor based on the marginal likelihoods of these two models, and use it to test whether the gene set is enriched for genetic associations.
+```matlab
+fit_null = varbvs(X,[],y,[],'gaussian',options_n);
+fit_gsea = varbvs(X,[],y,[],'gaussian',options_e);
+
+bf_b = exp(fit_gsea.logw - fit_null.logw);
+```
+
+**Step 7**. Run `rss-varbvsr` on the single-SNP association summary statistics. Here we do not specify `se` and `R` as we actually do in our real data analyses. Instead, we set their values such that `rss-varbvsr` and `varbvs` are expected to produce the same output. Based on our derivation, we find that `rss-varbvsr` is equivalent to `varbvs` if and only if
+
+1. the variance of phenotype is the same as residual variance `sigma.^2`;
+2. the input LD matrix `R` is the same as the sample correlation matrix of cohort genotypes `X`
+
+Interestingly, these two assumptions are **exactly the same assumptions in Proposition 2.1 of RSS [paper](http://biorxiv.org/content/early/2016/03/04/042457), which guarantees that the RSS likelihood is equivalent to the Gaussian likelihood of individual-level data.**
+
+These two assumptions are implemented as follows.
+```matlab
+  % set the summary-level data for a perfect match b/t rss-varbvsr and varbvs
+  betahat = summary_data{1};
+  se      = sqrt(sigma ./ diag(X'*X));          % condition 1 for perfect matching
+  Si      = 1 ./ se(:);
+  R       = corrcoef(X);                        % condition 2 for perfect matching
+  SiRiS   = sparse(repmat(Si, 1, p) .* R .* repmat(Si', p, 1));
+```
+
+Now we perform the VB analysis of summary data via `rss-varbvsr`.
+```matlab
+  [logw_nr,alpha_nr,mu_nr,s_nr] = rss_varbvsr(betahat,se,SiRiS,sigb,logodds_n,options);
+  [logw_er,alpha_er,mu_er,s_er] = rss_varbvsr(betahat,se,SiRiS,sigb,logodds_e,options);
+
+  bf_r = exp(logw_er-logw_nr);
+```
+**Step 8**. Compare VB output from `varbvs` and `rss-varbvsr`. Both `varbvs` and `rss-varbvsr` output an estimated posterior distribution of `beta` (the multiple regression coefficients, or, the multiple-SNP effects). Specifically, the estimated distributions have the same analytical form (see also Equations 6-7 in [Carbonetto and Stephens (2012)](https://projecteuclid.org/euclid.ba/1339616726)).
+
+Hence, it suffices to compare the estimated `[alpha, mu, s]`, and the estimated Bayes factors based on the VB output.

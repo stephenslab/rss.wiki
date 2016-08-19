@@ -40,10 +40,14 @@ Before running MCMC, we first look at the difference between these two versions 
 **Step 2**. Fit RSS-BVSR using these two versions of `se`.
 ```matlab
 [betasam_1, gammasam_1, hsam_1, logpisam_1, Naccept_1] = rss_bvsr(betahat, se_1, R, Nsnp, Ndraw, Nburn, Nthin);
-[betasam_2, gammasam_2, hsam_2, logpisam_1, Naccept_2] = rss_bvsr(betahat, se_2, R, Nsnp, Ndraw, Nburn, Nthin);
+[betasam_2, gammasam_2, hsam_2, logpisam_2, Naccept_2] = rss_bvsr(betahat, se_2, R, Nsnp, Ndraw, Nburn, Nthin);
 ```
 
 **Step 3**. Compare the posterior output.
+
+We can look at the posterior means of `beta`, and the posterior distributions of `h`, `log(pi)` and PVE based on `se_1` (blue) and `se_2` (orange).
+
+The PVE estimate (with 95% credible interval) is 0.200 ([0.125, 0.290]) when using `se_1`, and it is 0.174 ([0.109, 0.256]) when using `se_2`.
 
 ### More simulations
 

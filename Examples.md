@@ -11,3 +11,7 @@ We illustrate how to use RSS software through the following examples.
 - [**Example 3**](https://github.com/stephenslab/rss/wiki/Example-3): Fit RSS-BVSR via MCMC with two types of SE vectors.
 
 > This example illustrates the impact of two definitions of `se` on the RSS results.
+
+- [**Example 4**](https://github.com/stephenslab/rss/wiki/Example-4): Fit RSS-BVSR via variational Bayes (VB) methods.
+
+> This example illustrates how to fit an RSS-BVSR model using variational Bayes (VB) approximation, compare the results with previous work based on individual-level data (Carbonetto and Stephens, 2012).

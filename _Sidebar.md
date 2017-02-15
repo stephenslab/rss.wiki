@@ -8,4 +8,6 @@
   - [**Example 2: Choice of LD**](https://github.com/stephenslab/rss/wiki/Example-2)
   - [**Example 3: Choice of SE**](https://github.com/stephenslab/rss/wiki/Example-3)
   - [**Example 4: VB Methods**](https://github.com/stephenslab/rss/wiki/Example-4)
+- [**Applications**]()
+  - [**Input Data Formats**](https://github.com/stephenslab/rss/wiki/Input-Data-Formats)
 - [**FAQ**](https://github.com/stephenslab/rss/wiki/FAQ)
